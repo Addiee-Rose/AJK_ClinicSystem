@@ -135,12 +135,33 @@ INSERT INTO Roles (RoleId, RoleName, Description) VALUES
 
 INSERT INTO StaffPositions (PositionId, PositionName, Description) VALUES
 (1, 'Receptionist', 'Manages patient check-ins, scheduling, and inquiries'),
-(2, 'Clinic Administrator', 'Oversees clinic operations, billing, and staff');
+(2, 'Clinic Administrator', 'Oversees clinic operations, billing, and staff'),
+(3, 'Clinic Nurse', 'Records patient vital signs, administers medications, and assists doctors'),
+(4, 'Triage Assistant', 'Screens incoming patients, assesses urgency, and manages queues'),
+(5, 'Nursing Aide', 'Prepares exam rooms, sterilizes instruments, and assists with patient care'),
+(6, 'Medical Technologist', 'Performs laboratory tests such as CBC, urinalysis, and blood chemistry'),
+(7, 'Radiologic Technologist', 'Operates X-ray and diagnostic imaging equipment'),
+(8, 'Pharmacy Dispenser', 'Prepares and dispenses prescribed medicines and tracks inventory'),
+(9, 'Billing Cashier', 'Processes consultation fees, official receipts, and HMO/PhilHealth claims'),
+(10, 'Medical Records Clerk', 'Organizes patient charts, medical certificates, and referral documents'),
+(11, 'Clinic Aide / Utility', 'Maintains clinic cleanliness, sanitation, and supply restocking');
 
 INSERT INTO Specializations (SpecializationId, SpecializationName, Description) VALUES
 (1, 'General Medicine', 'Primary care, routine check-ups, and general illnesses'),
 (2, 'Pediatrics', 'Medical care for infants, children, and adolescents'),
-(3, 'Dermatology', 'Diagnosis and treatment of skin, hair, and nail conditions');
+(3, 'Dermatology', 'Diagnosis and treatment of skin, hair, and nail conditions'),
+(4, 'Internal Medicine', 'Prevention, diagnosis, and treatment of adult diseases'),
+(5, 'Family Medicine', 'Comprehensive healthcare for individuals and families of all ages'),
+(6, 'Obstetrics and Gynecology (OB-GYN)', 'Women’s reproductive health, pregnancy, and childbirth care'),
+(7, 'Cardiology', 'Diagnosis and treatment of heart and blood vessel conditions'),
+(8, 'ENT (Otolaryngology)', 'Care for ear, nose, throat, head, and neck disorders'),
+(9, 'Ophthalmology', 'Comprehensive eye care, vision testing, and eye disease treatment'),
+(10, 'Orthopedics', 'Treatment of bone, joint, ligament, tendon, and muscle conditions'),
+(11, 'Dentistry', 'Oral health, dental check-ups, cleanings, and tooth procedures'),
+(12, 'Pulmonology', 'Diagnosis and treatment of respiratory and lung conditions'),
+(13, 'Gastroenterology', 'Care for digestive system and gastrointestinal disorders'),
+(14, 'Endocrinology', 'Treatment of diabetes, thyroid, and hormonal disorders'),
+(15, 'Psychiatry', 'Diagnosis and medical management of mental health conditions');
 
 INSERT INTO Genders (GenderId, GenderName) VALUES
 (1, 'Male'),
@@ -153,35 +174,38 @@ INSERT INTO AppointmentStatuses (StatusId, StatusName, Description) VALUES
 (4, 'Cancelled', 'Appointment was cancelled by patient or clinic');
 
 -- ==========================================================
--- 4. SEED DATA: MAIN TABLES (Updated with Foreign Key IDs)
+-- 4. SEED DATA: MAIN TABLES (All accounts use password: Clinic@123)
 -- ==========================================================
 
 -- RoleId: 1 = Admin, 2 = Staff, 3 = Doctor, 4 = Patient
 INSERT INTO Users (UserId, Email, PasswordHash, RoleId) VALUES
 (1, 'staff1@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 2),
-(2, 'staff2@clinic.test', 'AQAAAAIAAYagAAAAEF4ZUls6ubWQS1SufG4nZbv3JPjq4feeauOk2T8knghWIQVDaCFxrun+sn81NecGXA==', 2),
-(3, 'doctor1@clinic.test', 'AQAAAAIAAYagAAAAECv78qCp7qSYFE7Bzj5No1xs3obzwV9P/+jZUHA2PqdSbd1BtTpndpHaflxQcj+Xw==', 3),
-(4, 'doctor2@clinic.test', 'AQAAAAIAAYagAAAAEOVG2IpPJ12uRr6fStuJnpmnoz2iZRswm4ou5qKiqbco2mBXmmpBct6xXjZh1oz7AQ==', 3),
-(5, 'doctor3@clinic.test', 'AQAAAAIAAYagAAAAEfZ3MfzYUvXyu0J7AZqrydP9qw5N/rq5h4Mvy4pfYQoxeI4Kp0BaknoubRrLT1GBmg==', 3),
-(6, 'patient1@clinic.test', 'AQAAAAIAAYagAAAAEG487BGHS9G089SzKsV6N9qehfXCFVxkM4iCqyfdeDMp+MBI+rHlhmVgNZrIQ+0z2w==', 4),
-(7, 'patient2@clinic.test', 'AQAAAAIAAYagAAAAEDBiRIvfA7XQPAknmcnxkOcp4RoqJ9TDtZ4i0+9AQWiPsND1xZOJVehBySV8/84mGQ==', 4),
-(8, 'patient3@clinic.test', 'AQAAAAIAAYagAAAAENZDrhlSJT05HGHnGFQrL9lJlDqdk06qhL9kYDDOW2xryTeKka85ICffobMAo411Zw==', 4),
-(9, 'patient4@clinic.test', 'AQAAAAIAAYagAAAAEG4msxNjyEdz40gRRIpDK1tHbhNN0S4VNpNU1jufoDVbAbZ/J960eUOPI6bwd2IQ7g==', 4),
-(10, 'patient5@clinic.test', 'AQAAAAIAAYagAAAAECSmKbfJ/qF6DXfeF+G3KT15i70aXP068Wh6lAx2VCp7ObQgnA8HDJTo3k6CCPRBHg==', 4),
-(11, 'patient6@clinic.test', 'AQAAAAIAAYagAAAAEJ1Ap3NdKKhPC267QB5NGegGANp0ffTVRuceZdjkKgUjonpUZFtTrOKE8jEUDGzL4Q==', 4),
-(12, 'admin@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 1);
-
--- PositionId: 1 = Receptionist, 2 = Clinic Administrator
+(2, 'staff2@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 2),
+(3, 'doctor1@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3),
+(4, 'doctor2@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3),
+(5, 'doctor3@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3),
+(6, 'patient1@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(7, 'patient2@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(8, 'patient3@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(9, 'patient4@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(10, 'patient5@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(11, 'patient6@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 4),
+(12, 'admin@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 1),
+(13, 'doctor4@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3),
+(14, 'doctor5@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3),
+(15, 'doctor6@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 3);
+-- PositionId: 1 = Receptionist, 2 = Clinic Administrator (3 to 11 available in StaffPositions)
 INSERT INTO ClinicStaff (StaffId, UserId, FullName, PositionId) VALUES
 (1, 1, 'Rosa Dizon', 1),
 (2, 2, 'Mark Lim', 2);
-
--- SpecializationId: 1 = General Medicine, 2 = Pediatrics, 3 = Dermatology
+-- SpecializationId: 1 = General Medicine, 2 = Pediatrics, 3 = Dermatology, 6 = OB-GYN, 7 = Cardiology, 11 = Dentistry
 INSERT INTO Doctors (DoctorId, UserId, FullName, SpecializationId, AvailableDays, StartTime, EndTime) VALUES
 (1, 3, 'Maria Santos', 1, 'Mon, Wed, Fri', '09:00:00', '17:00:00'),
 (2, 4, 'Jose Reyes', 2, 'Tue, Thu', '08:00:00', '16:00:00'),
-(3, 5, 'Ana Cruz', 3, 'Mon, Tue, Wed, Thu, Fri', '10:00:00', '18:00:00');
-
+(3, 5, 'Ana Cruz', 3, 'Mon, Tue, Wed, Thu, Fri', '10:00:00', '18:00:00'),
+(4, 13, 'Clarissa Villanueva', 6, 'Mon, Wed, Fri', '09:00:00', '16:00:00'),
+(5, 14, 'Rafael Morales', 7, 'Tue, Thu, Sat', '08:00:00', '15:00:00'),
+(6, 15, 'Beatrice Tan', 11, 'Mon, Tue, Thu, Fri', '09:00:00', '17:00:00');
 -- GenderId: 1 = Male, 2 = Female
 INSERT INTO Patients (PatientId, UserId, FullName, BirthDate, GenderId, ContactNumber, Address) VALUES
 (1, 6, 'Juan Dela Cruz', '2001-03-14', 1, '09171234501', 'Lahug, Cebu City'),
@@ -190,7 +214,6 @@ INSERT INTO Patients (PatientId, UserId, FullName, BirthDate, GenderId, ContactN
 (4, 9, 'Lia Mendoza', '2015-01-30', 2, '09171234504', 'Banilad, Cebu City'),
 (5, 10, 'Carlo Bautista', '1979-09-18', 1, '09171234505', 'Consolacion, Cebu'),
 (6, 11, 'Sofia Navarro', '2003-05-09', 2, '09171234506', 'Mabolo, Cebu City');
-
 -- StatusId: 1 = Pending, 2 = Approved, 3 = Completed, 4 = Cancelled
 INSERT INTO Appointments (AppointmentId, PatientId, DoctorId, AppointmentDate, AppointmentTime, Reason, StatusId) VALUES
 (1, 1, 1, '2026-11-02', '09:30:00', 'Fever and cough for three days', 3),
@@ -205,7 +228,6 @@ INSERT INTO Appointments (AppointmentId, PatientId, DoctorId, AppointmentDate, A
 (10, 5, 1, '2026-12-02', '13:30:00', 'Back pain', 1),
 (11, 6, 3, '2026-12-03', '10:00:00', 'Hair loss consultation', 1),
 (12, 3, 2, '2026-12-03', '14:30:00', 'Cough in my child', 1);
-
 INSERT INTO ConsultationRecords (RecordId, AppointmentId, ConsultationDate, Diagnosis, TreatmentNotes) VALUES
 (1, 1, '2026-11-02', 'Acute upper respiratory infection', 'Rest, increase fluids, paracetamol every 6 hours as needed. Return if fever persists.'),
 (2, 2, '2026-11-04', 'Contact dermatitis', 'Avoid the suspected soap. Apply prescribed topical cream twice daily for one week.'),
